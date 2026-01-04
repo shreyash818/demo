@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FurniHub - Login</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> 
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://media2.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3ajJ4dGo1enRoMmRidTY4azUwemo5MjZ6dzAxNzVlOHprc3F0aW45OSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3Xt2guo7baTtvw8VQI/200.webp') center/cover no-repeat fixed;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #333;
+    }
+
+    .login-container {
+        background: rgba(255, 255, 255, 0.95); 
+        padding: 2rem;
+        border-radius: 20px; 
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+        animation: fadeIn 1s ease-in-out; 
+        backdrop-filter: blur(10px); 
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-header {
+        margin-bottom: 2rem;
+    }
+    .login-header i {
+        font-size: 3rem;
+        color: #D2691E; 
+        margin-bottom: 0.5rem;
+    }
+    .login-header h1 {
+        font-size: 2rem;
+        color: #8B4513; 
+        margin-bottom: 0.5rem;
+    }
+    .login-header p {
+        color: #666;
+        font-size: 1rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+        text-align: left;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: bold;
+        color: #8B4513;
+    }
+    .form-group input {
+        width: 100%;
+        padding: 0.75rem;
+        border: 2px solid #D2691E;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .form-group input:focus {
+        outline: none;
+        border-color: #A0522D;
+        box-shadow: 0 0 10px rgba(210, 105, 30, 0.3); 
+    }
+    .form-group input::placeholder {
+        color: #999;
+    }
+
+    .login-btn {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(135deg, #D2691E, #A0522D); 
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .login-btn:hover {
+        transform: translateY(-2px); 
+        box-shadow: 0 5px 15px rgba(210, 105, 30, 0.4);
+    }
+    .login-btn:active {
+        transform: translateY(0);
+    }
+
+    .login-links {
+        margin-top: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9rem;
+    }
+    .login-links a {
+        color: #D2691E;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+    .login-links a:hover {
+        color: #A0522D;
+        text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+        .login-container {
+            margin: 1rem;
+            padding: 1.5rem;
+        }
+        .login-header h1 {
+            font-size: 1.5rem;
+        }
+    }
+
+    .error {
+        color: #e74c3c;
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+        display: none;
+    }
+</style>
+</head>
+<body>
+<div class="login-container">
+    <div class="login-header">
+        <i class="fas fa-chair"></i> 
+        <h1>Pranju Hub</h1>
+        <p>Welcome back! Log in to browse cozy furniture.</p>
+    </div>
+    
+    <form id="loginForm">
+        <div class="form-group">
+            <label for="email">Email or Username</label>
+            <input type="text" id="email" name="email" placeholder="Enter your email or username" required>
+            <div class="error" id="emailError">Please enter your email or username.</div>
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            <div class="error" id="passwordError">Please enter your password.</div>
+        </div>
+        
+        <button type="submit" class="login-btn">Log In</button>
+    </form>
+    
+    <div class="login-links">
+        <a href="forgot-password.html">Forgot Password?</a>
+        <a href="signup.html">Sign Up</a>
+    </div>
+</div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault(); // Prevent page refresh
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+
+    // Reset error messages
+    emailError.style.display = 'none';
+    passwordError.style.display = 'none';
+
+    let isValid = true;
+
+    if (!email) {
+        emailError.style.display = 'block';
+        isValid = false;
+    }
+    if (!password) {
+        passwordError.style.display = 'block';
+        isValid = false;
+    }
+
+    if (isValid) {
+        // Redirect to main page
+        window.location.href = 'index.html';
+    }
+});
+</script>
+</body>
+</html>

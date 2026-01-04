@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Patient Admission Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url('https://images.unsplash.com/photo-1588776814546-9b8d5ab3a4e0?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+      color: white;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: -1;
+    }
+
+    .hospital-header {
+      text-align: center;
+      background-color: rgba(0, 64, 128, 0.8);
+      padding: 15px 0;
+      font-size: 28px;
+      font-weight: bold;
+      border-bottom: 2px solid #003366;
+    }
+
+    .header-container {
+      text-align: right;
+      padding: 10px 40px 0 0;
+    }
+
+    .header-container h1 {
+      background-color: rgba(0, 128, 0, 0.8);
+      color: white;
+      display: inline-block;
+      padding: 10px 15px;
+      margin-left: 10px;
+      font-size: 18px;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .header-container h1:hover {
+      background-color: rgba(0, 0, 139, 0.8);
+    }
+
+    .center-line {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .center-line h2 {
+      background-color: rgba;
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .form-container {
+      width: 650px;
+      padding: 8px 16px;
+      background-color: rgba;
+      border-radius: 4px;
+      box-sizing: border-box;
+      margin: 30px auto;
+    }
+
+    form {
+      display: flex;
+      justify-content: flex-start;
+      gap: 40px;
+      align-items: flex-start;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      width: 300px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hospital-header">CityCare Multispeciality Hospital</div>
+
+  <div class="header-container">
+    <h1>Reception</h1>
+    <h1>Admit Patient List</h1>
+  </div>
+
+  <div class="center-line">
+    <h2>New Patient Admission</h2>
+  </div>
+
+  <div class="form-container">
+    <form>
+      <div class="input-group">
+        <input type="text" id="name" name="name" required placeholder="Patient Name" />
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="address" name="address" required placeholder="Patient Address" />
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>
+
